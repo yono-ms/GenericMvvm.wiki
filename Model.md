@@ -1,0 +1,55 @@
+# アプリケーションのデータ保存方法
+
+## 注意
+今回のターゲットではアプリケーションの本体機能をBizLogicという名前にしている。
+
+## 再起動時のデータ引継ぎ
+不揮発領域にアプリケーションデータを保存する。
+1. バックグラウンド移行時
+1. ページコミット時
+
+## ページ間のデータ引継ぎ
+共有メモリでアプリケーションの本体を実現する。
+1. 画面遷移時にアプリケーションからViewModelを生成
+2. ViewModelの実体はアプリケーションにある
+3. ページ表示中のデータ変更はリアルタイムでアプリケーションに反映されている
+
+# 不揮発領域からロード
+OS依存部のAPIを使用してファイルからインスタンスを生成するコードをstatic関数で用意する。
+アプリケーションが生存しているのか判定するのはViewが行う。（詳細はViewのページで）
+
+        public static async Task<BizLogic> LoadBizLogicAsync(INativeCall nc)
+        {
+            System.Diagnostics.Debug.WriteLine(FORMAT, new[] { "LoadBizLogicAsync START" });
+
+            BizLogic result;
+            var json = await nc.LoadFileAsync(Key);
+            if (json == null)
+            {
+                result = new BizLogic();
+            }
+            else
+            {
+                try
+                {
+                    using (var ms = new MemoryStream(Encoding.UTF8.GetBytes(json)))
+                    {
+                        var ser = new DataContractJsonSerializer(typeof(BizLogic));
+                        result = ser.ReadObject(ms) as BizLogic;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine(ex.ToString());
+                    //await nc.ShowAlertAsync("Exception", ex.Message, "OK", null);
+                    result = new BizLogic();
+                }
+            }
+            // 生成したインスタンスに引数を渡す
+            result._nc = nc;
+
+            System.Diagnostics.Debug.WriteLine(FORMAT, new[] { "LoadBizLogicAsync END" });
+
+            return result;
+        }
