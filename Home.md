@@ -25,6 +25,7 @@ Bindを知っただけではVVMのみの切り分けになってしまい、
 1. ViewModelのプロパティを表示する。
 1. ViewModelのプロパティの状態変化イベントを受け取る。
 1. UI部品の操作イベントをViewModelに伝える。
+1. アニメーション
 
 ## ViewModel
 
