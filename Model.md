@@ -54,4 +54,4 @@ OS依存部のAPIを使用してファイルからインスタンスを生成す
             return result;
         }
 
-注意　DataContractJsonSerializerはCommunityではライセンスの関係で使用できない。Json.Netを代替品として使用する。
+_注意　DataContractJsonSerializerはCommunityではライセンスの関係で使用できない。Json.Netを代替品として使用する。_
