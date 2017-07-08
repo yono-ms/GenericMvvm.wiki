@@ -55,3 +55,27 @@ OS依存部のAPIを使用してファイルからインスタンスを生成す
         }
 
 * 注意　DataContractJsonSerializerはCommunityではライセンスの関係で使用できない。Json.Netを代替品として使用する。
+
+# ViewModelを取り出す
+Viewが新しく生成された時にアプリケーションからViewModelを取り出す。
+過去に画面が使用されていた場合はViewModelは前回表示時点の値で再利用される。
+        public T GetViewModel<T>() where T : BaseViewModel, new()
+        {
+            T instance;
+            if (_Instances.ContainsKey(typeof(T)))
+            {
+                // 過去に生成されたインスタンスが生きている
+                instance = _Instances[typeof(T)] as T;
+            }
+            else
+            {
+                // 再起動後に初めて生成する
+                instance = CreateViewModel<T>();
+                instance._BizLogic = this;
+                if (typeof(T) != typeof(ConfirmViewModel))
+                {
+                    _Instances.Add(typeof(T), instance);
+                }
+            }
+            return instance;
+        }
