@@ -81,3 +81,36 @@ Viewが新しく生成された時にアプリケーションからViewModelを�
             return instance;
         }
 
+# ViewModelを生成する
+アプリケーションはコミット済みのViewModelを保持している。
+Viewが初めて生成されるケースでは、新しく生成されるViewModelには、コミット済みのViewModelから内容をコピーされる。
+
+        private T CreateViewModel<T>() where T : BaseViewModel, new()
+        {
+            // 保存情報がある場合はクローンを作成して渡す
+            if (typeof(T) == typeof(MainViewModel))
+            {
+                return DeepCopy<MainViewModel>(_SavedMainViewModel) as T;
+            }
+            else if (typeof(T) == typeof(NameViewModel))
+            {
+                return DeepCopy<NameViewModel>(_SavedNameViewModel) as T;
+            }
+            else if (typeof(T) == typeof(BirthViewModel))
+            {
+                return DeepCopy<BirthViewModel>(_SavedBirthViewModel) as T;
+            }
+            else if (typeof(T) == typeof(AddressViewModel))
+            {
+                return DeepCopy<AddressViewModel>(_SavedAddressViewModel) as T;
+            }
+            else if (typeof(T) == typeof(ConfirmViewModel))
+            {
+                // 確認画面は保存する必要はない
+                return CreateConfirmViewModel() as T;
+            }
+            // 保存情報がない場合はそのまま渡す
+            return new T();
+        }
+
+
