@@ -59,6 +59,7 @@ OS依存部のAPIを使用してファイルからインスタンスを生成す
 # ViewModelを取り出す
 Viewが新しく生成された時にアプリケーションからViewModelを取り出す。
 過去に画面が使用されていた場合はViewModelは前回表示時点の値で再利用される。
+
         public T GetViewModel<T>() where T : BaseViewModel, new()
         {
             T instance;
@@ -79,3 +80,4 @@ Viewが新しく生成された時にアプリケーションからViewModelを�
             }
             return instance;
         }
+
